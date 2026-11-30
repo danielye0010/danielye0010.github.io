@@ -3,3 +3,74 @@
 .scene-label{background:rgba(255,255,255,.88);padding:10px 13px;border-radius:4px;backdrop-filter:blur(5px)}
 
 .lead > span{display:block}
+
+/* The overview and the viewer use the same line encodings as the talk. */
+:root { --material: #23718a; --spatial: #c55c1c; --transported: #183a53; }
+.hero { padding-top: clamp(28px, 4vw, 52px); }
+.hero .eyebrow { margin-bottom: 16px; }
+.hero h1 { max-width: 1020px; font-size: clamp(36px, 4.7vw, 64px); letter-spacing: -.048em; margin-bottom: 14px; }
+.hero .lead { max-width: 900px; font-size: clamp(16px, 1.65vw, 20px); line-height: 1.5; margin-bottom: 24px; }
+.hero-comparison { display: grid; grid-template-columns: 0.9fr 1.1fr; border: 1px solid #d1dddf; border-radius: 10px; overflow: hidden; }
+.hero-comparison figure { margin: 0; padding: 16px 24px; min-width: 0; }
+.hero-comparison figcaption { color: #213f50; font-weight: 650; font-size: 16px; margin: 0 0 6px; }
+.hero-comparison img { background: transparent; border: 0; border-radius: 0; object-fit: contain; width: 100%; }
+.part-panel { background: #edf3f4; display: flex; flex-direction: column; }
+.part-panel img { flex: 1; height: 205px; min-height: 0; max-height: 250px; }
+.profile-panel { background: #fff; }
+.profile-panel img { height: 165px; }
+.profile-panel p { border-top: 1px solid #d1dddf; padding-top: 9px; margin: 4px 0 0; display: flex; gap: 15px; align-items: center; font-size: 15px; line-height: 1.4; color: #344e58; }
+.profile-panel strong { font: 600 clamp(29px,3vw,42px)/1 Georgia,serif; color: #183a53; }
+.hero-links { margin-top: 18px; }
+.hero + .section { margin-top: 40px; }
+.section-heading { gap: 32px; }
+button, .viewer-controls label, .section-toolbar label, select, .legend { font-size: 14px; }
+button:disabled { cursor: default; opacity: .55; }
+.viewport { height: clamp(290px,48vh,490px); }
+canvas#solid { touch-action: pan-y pinch-zoom; }
+canvas#solid.touch-rotate { touch-action: none; }
+#comparison-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.overlay-key { position: absolute; right: 15px; top: 15px; background: #fffffff2; padding: 8px 12px; border-radius: 5px; font-size: 13px; line-height: 1.65; color: #183a53; }
+.overlay-key span { display: block; }
+.overlay-key .a::before, .overlay-key .b::before, .overlay-key .c::before,
+.legend span.a::before, .legend span.b::before, .legend span.c::before {
+  content: ""; display: inline-block; width: 24px; height: 0; margin: 0 7px 3px 0;
+  border-top: 3px solid var(--material); background: transparent !important;
+}
+.overlay-key .b::before, .legend span.b::before { border-color: var(--spatial); }
+.overlay-key .c::before, .legend span.c::before { border-color: var(--transported); border-top-style: dashed; }
+.scene-hint { pointer-events: auto; background:#ffffffdf; border-radius:4px; padding:4px 7px; }
+#touch-control { display: none; }
+@media (any-pointer: coarse) {
+  .desktop-hint { display: none; }
+  #touch-control { display: block; min-height: 42px; }
+}
+.tool-sketch { display: block; width: 100%; height: 120px; object-fit: contain; margin-bottom: 12px; }
+.operation-grid article { padding: 16px 0; border-top: 2px solid #dce5e9; }
+.operation-grid .operation-id { color: var(--material); }
+.operation-grid article:nth-child(2) .operation-id { color: var(--spatial); }
+.operation-grid article:nth-child(3) .operation-id { color: var(--transported); }
+.operation-result { font-size: 16px; line-height: 1.6; max-width: 85ch; }
+.legend { border-top: 0; border-bottom: 1px solid #e1e7e9; gap: 14px; }
+#section-svg { max-height: 460px; min-height: 0; }
+#section-svg text { font-size: 15px; }
+#section-count { color: #374e59; }
+@media (max-width: 690px) {
+  .hero-comparison { grid-template-columns: 1fr; }
+  .hero-comparison figure { padding: 12px 16px; }
+  .hero-comparison figcaption { font-size: 15px; }
+  .part-panel img { height: 128px; flex: none; }
+  .profile-panel img { height: 138px; }
+  .profile-panel p { font-size: 14px; }
+  .viewer-controls { gap: 8px; }
+  .model-tabs { padding: 6px; gap: 0; }
+  .model-tabs button, .camera-buttons button { padding: 8px; }
+  .tool-sketch { float: right; width: 29%; height: 112px; margin: 0 0 6px 12px; }
+  .operation-grid p { min-height: 0; }
+  .overlay-key { top: auto; bottom: 12px; right: 8px; font-size: 12px; }
+  .legend { gap: 8px 14px; }
+  .hero-links { gap: 16px; }
+}
+.fe-schematic { max-width: 720px; margin: 24px auto; }
+@media (max-width: 760px) {
+  nav { max-width: 100%; flex-wrap: wrap; gap: 10px 16px; }
+}

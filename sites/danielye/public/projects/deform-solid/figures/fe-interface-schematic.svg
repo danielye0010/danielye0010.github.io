@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" role="img" aria-label="Section schematic: an edge bridges a bend, while two aligned edges meet on the element interface.">
+<g font-family="Arial,sans-serif" font-size="16" fill="#183a53"><text x="20" y="26">Edge crosses the interface</text><text x="314" y="26">Edges meet at the interface</text></g>
+<g fill="none" stroke-width="2">
+<path d="M140 40v99 M436 40v99" stroke="#84949d" stroke-dasharray="4 4"/>
+<path d="M24 118L140 64l111 38 M320 118L436 64l111 38" stroke="#183a53" stroke-width="4"/>
+<path d="M24 118l227-16" stroke="#c55c1c" stroke-width="3"/>
+<path d="M320 118L436 64l111 38" stroke="#23718a" stroke-width="3"/>
+</g><g fill="#183a53"><circle cx="24" cy="118" r="4"/><circle cx="251" cy="102" r="4"/><circle cx="320" cy="118" r="4"/><circle cx="436" cy="64" r="4"/><circle cx="547" cy="102" r="4"/></g></svg>
