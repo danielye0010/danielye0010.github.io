@@ -88,3 +88,6 @@ canvas#solid.touch-rotate { touch-action: none; }
 #results .benchmark-table td { white-space: nowrap; }
 #gpu-computing .numbers p { max-width: 30ch; }
 @media (max-width: 760px) { #results .benchmark-table th, #results .benchmark-table td { font-size: 12px; } }
+.hero-facts{margin-top:22px;padding-top:6px}
+.hero-facts strong{white-space:nowrap}
+.hero .stack{margin-top:4px}
