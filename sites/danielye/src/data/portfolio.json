@@ -213,7 +213,8 @@
           "LLM agents",
           "MCP",
           "SQLite",
-          "Evaluation design"
+          "pytest",
+          "GitHub Actions"
         ],
         "links": [
           [
@@ -241,10 +242,12 @@
           "faster than 12-thread C++ on an RTX 5070 Ti"
         ],
         "tags": [
-          "CUDA C++",
-          "FP64 numerics",
-          "Newton inversion",
-          "Constructive solid geometry"
+          "CUDA",
+          "C++",
+          "Python",
+          "NumPy",
+          "CMake",
+          "Numerical methods"
         ],
         "links": [
           [
@@ -278,8 +281,9 @@
         "tags": [
           "HTCondor",
           "Slurm",
-          "R / FITSio",
-          "Bash"
+          "Linux",
+          "Bash",
+          "R"
         ],
         "links": [
           [
@@ -308,8 +312,8 @@
         ],
         "tags": [
           "PyTorch",
-          "Point clouds",
-          "Persistent homology",
+          "Deep learning",
+          "3D point clouds",
           "GUDHI"
         ],
         "links": [
@@ -340,7 +344,8 @@
         "tags": [
           "Python",
           "AWS S3",
-          "Athena SQL",
+          "Amazon Athena",
+          "SQL",
           "R Markdown"
         ],
         "links": [
@@ -373,6 +378,7 @@
           "Unity",
           "C#",
           "OpenXR",
+          "VR interaction",
           "User study"
         ],
         "links": [
@@ -602,7 +608,8 @@
           "LLM 智能体",
           "MCP",
           "SQLite",
-          "评估设计"
+          "pytest",
+          "GitHub Actions"
         ],
         "links": [
           [
@@ -630,10 +637,12 @@
           "快于 12 线程 C++（RTX 5070 Ti）"
         ],
         "tags": [
-          "CUDA C++",
-          "FP64 数值计算",
-          "牛顿反演",
-          "构造实体几何"
+          "CUDA",
+          "C++",
+          "Python",
+          "NumPy",
+          "CMake",
+          "数值方法"
         ],
         "links": [
           [
@@ -667,8 +676,9 @@
         "tags": [
           "HTCondor",
           "Slurm",
-          "R / FITSio",
-          "Bash"
+          "Linux",
+          "Bash",
+          "R"
         ],
         "links": [
           [
@@ -697,8 +707,8 @@
         ],
         "tags": [
           "PyTorch",
-          "点云",
-          "持续同调",
+          "深度学习",
+          "三维点云",
           "GUDHI"
         ],
         "links": [
@@ -729,7 +739,8 @@
         "tags": [
           "Python",
           "AWS S3",
-          "Athena SQL",
+          "Amazon Athena",
+          "SQL",
           "R Markdown"
         ],
         "links": [
@@ -762,6 +773,7 @@
           "Unity",
           "C#",
           "OpenXR",
+          "VR 交互",
           "用户实验"
         ],
         "links": [

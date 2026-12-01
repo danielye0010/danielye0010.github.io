@@ -147,3 +147,4 @@ html[data-theme="dark"] .portfolio{--pf-ink:#eee7f4;--pf-muted:#c2b8cb;--pf-acce
 .portfolio .pf-tech{font:13px/1.6 Arial,sans-serif;color:var(--pf-accent);margin:0 0 10px}
 @media(max-width:1000px){.portfolio .pf-work{grid-template-columns:1fr;gap:22px}}
 @media(max-width:700px){.portfolio .pf-areas{margin:-6px 0 26px;gap:8px}.portfolio .pf-areas a{padding:6px 11px;font-size:12px}.portfolio .pf-work{padding:30px 0}.portfolio .pf-work h3{font-size:25px}.portfolio .pf-work-text{font-size:16px}}
+.portfolio .pf-stack{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:2px 0 16px}.portfolio .pf-stack li{margin:0;padding:4px 10px;border:1px solid var(--pf-line);border-radius:4px;background:var(--pf-panel);color:var(--pf-accent);font:12px/1.5 Arial,sans-serif;white-space:nowrap}

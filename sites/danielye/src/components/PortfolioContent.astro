@@ -61,7 +61,7 @@ const paperUrl = '/papers/structure-aligned-compensation/';
           <h3><a href={c.url} set:html={c.name} /></h3>
           <p class="pf-work-text" set:html={c.text} />
           <p class="pf-card-metric"><strong set:html={c.metric[0]} /> <span set:html={c.metric[1]} /></p>
-          <p class="pf-tech">{c.tags.join(' · ')}</p>
+          <ul class="pf-stack" aria-label={lang === 'en' ? 'Tech stack' : '技术栈'}>{c.tags.map((t) => <li>{t}</li>)}</ul>
           <div class="pf-links">{c.links.map(([label, href]) => <a href={href}>{label} ↗</a>)}</div>
         </div>
       </article>
