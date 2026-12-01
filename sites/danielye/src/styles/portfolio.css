@@ -132,3 +132,4 @@ html[data-theme="dark"] .portfolio{--pf-ink:#eee7f4;--pf-muted:#c2b8cb;--pf-acce
 .portfolio .pf-scores caption{text-align:left;color:var(--pf-muted);margin-bottom:.6em}
 .portfolio .pf-scores th,.portfolio .pf-scores td{padding:.6em 0;border-top:1px solid var(--pf-line)}
 .portfolio .pf-scores th{text-align:left;font-weight:500}.portfolio .pf-scores td{text-align:right}
+@media(max-width:700px){.portfolio .pf-nav{gap:10px;justify-content:space-between}}

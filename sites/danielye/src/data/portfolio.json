@@ -201,20 +201,15 @@
             "name": "DeformSolid",
             "kind": "Computational geometry",
             "text": [
-              "4.20 million dense geometric queries in 13.56 ms on an RTX 5070 Ti, including transfers. That is 6.51× faster than 12-thread C++.",
-              "CPU and GPU classifications agreed at all 11,024,390 validation points."
+              "Cuts and inspects solids after nonlinear deformation. An FP64 CUDA backend answers 4.20 million geometric queries in 13.56 ms including transfers, 6.51× faster than 12‑thread C++.",
+              "CPU and GPU agree at all 11,024,390 validation points."
             ],
-            "url": "/projects/deform-solid/#gpu-computing",
-            "image": "deformsolid-gpu-preview.png",
-            "image_alt": "Deformed four-hole mesh beside its matching CPU and GPU cross-section",
-            "image_caption": "Strong deformation · four holes preserved",
-            "link_label": "GPU computing",
-            "tags": [
-              "CUDA C++",
-              "FP64",
-              "Performance engineering"
-            ],
-            "upstream": "https://github.com/danielye0010/DeformSolid/tree/main/gpu",
+            "url": "/projects/deform-solid/",
+            "image": "deformsolid-card.webp",
+            "image_alt": "Strongly deformed four-hole solid beside a close-up of the spherical clearance pocket",
+            "image_caption": "Deformed part and clearance pocket",
+            "link_label": "Project page",
+            "upstream": "https://github.com/danielye0010/DeformSolid",
             "upstream_label": "Code"
           },
           {
@@ -227,9 +222,8 @@
             "image": "spectral-search.svg",
             "image_alt": "HPC and high-throughput computing workflow: data partitions, scheduled cluster jobs, and global result reduction",
             "image_caption": "Workflow illustration",
-            "tags": [],
             "upstream": "https://github.com/danielye0010/CB58-Galaxy-Search",
-            "link_label": "Website",
+            "link_label": "Project page",
             "upstream_label": "Code"
           }
         ]
@@ -241,7 +235,7 @@
             "name": "KANE × Kaggle S4E11",
             "kind": "Tabular learning",
             "text": [
-              "KANE trains an AutoGluon baseline from a local web interface. On the same classification task, a hand-built ensemble placed 294th in the competition."
+              "KANE is a local no-code web app that trains an AutoGluon model on a Kaggle table in five minutes. On the same task, my hand-built ensemble placed 294th in the competition."
             ],
             "scores": [
               [
@@ -255,7 +249,7 @@
             ],
             "image_caption": "S4E11 · recorded accuracy",
             "url": "https://github.com/danielye0010/KANE-Kaggle-Automated-No-Code-Engine",
-            "link_label": "KANE",
+            "link_label": "KANE code",
             "upstream": "https://github.com/danielye0010/Kaggle-s4e11-solution",
             "upstream_label": "Competition solution"
           },
@@ -266,7 +260,7 @@
               "Adding persistent-homology features to a point-cloud network reduced Chamfer distance around missing regions from 0.3699 to 0.2962 on the project benchmark."
             ],
             "url": "/projects/topology-completion/",
-            "link_label": "Website",
+            "link_label": "Project page",
             "upstream": "https://github.com/danielye0010/Topology-3D-Completion",
             "upstream_label": "Code",
             "image": "topology-completion.png",
@@ -280,9 +274,10 @@
               "Thirty HTCondor jobs prepared the clickstream data for model comparison. Random forest achieved 93.96% recall in the recorded evaluation."
             ],
             "url": "https://github.com/danielye0010/Ad-Fraud-Detection",
-            "image": "ad-fraud-labels.png",
-            "image_alt": "Histogram of the click-attribution target",
-            "image_caption": "Click-attribution labels"
+            "image": "ad-fraud.svg",
+            "image_alt": "Workflow: clickstream data split across 30 HTCondor jobs, then model comparison; random forest reached 93.96% recall",
+            "image_caption": "Workflow illustration",
+            "link_label": "Code"
           }
         ]
       },
@@ -301,7 +296,7 @@
             "image_alt": "AutoReport workflow: collect laboratory usage data, analyze it with AWS S3 and Athena, and generate reports for delivery",
             "image_caption": "System workflow illustration",
             "upstream": "https://github.com/danielye0010/Auto-usage-report-system",
-            "link_label": "Website",
+            "link_label": "Project page",
             "upstream_label": "Code"
           },
           {
@@ -329,7 +324,7 @@
             "image": "vr-selection.png",
             "image_alt": "Adaptive Bubble Selection VR showing colored targets and selection feedback",
             "image_caption": "VR prototype",
-            "link_label": "Website",
+            "link_label": "Project page",
             "upstream": "https://github.com/danielye0010/Adaptive-Bubble-Selection-VR",
             "upstream_label": "Code"
           }
@@ -539,21 +534,16 @@
             "name": "DeformSolid",
             "kind": "计算几何",
             "text": [
-              "RTX 5070 Ti 完成 420 万次稠密几何查询耗时 13.56 ms（含传输），速度为 12 线程 C++ 的 6.51 倍。",
-              "CPU 与 GPU 在全部 11,024,390 个验证点上的分类一致。"
+              "在非线性变形后的实体上做布尔切削和截面检查。FP64 CUDA 后端 13.56 ms（含传输）完成 420 万次几何查询，速度为 12 线程 C++ 的 6.51 倍。",
+              "CPU 与 GPU 在全部 11,024,390 个验证点上结果一致。"
             ],
-            "url": "/projects/deform-solid/#gpu-computing",
-            "image": "deformsolid-gpu-preview.png",
-            "image_alt": "变形四孔网格及 CPU 与 GPU 算得的重合截面",
-            "image_caption": "强变形 · 保留四孔",
-            "link_label": "GPU 计算",
-            "tags": [
-              "CUDA C++",
-              "FP64",
-              "性能工程"
-            ],
-            "upstream": "https://github.com/danielye0010/DeformSolid/tree/main/gpu",
-            "upstream_label": "Code"
+            "url": "/projects/deform-solid/",
+            "image": "deformsolid-card.webp",
+            "image_alt": "强变形四孔实体与球形避让槽局部放大",
+            "image_caption": "变形零件与避让槽",
+            "link_label": "项目主页",
+            "upstream": "https://github.com/danielye0010/DeformSolid",
+            "upstream_label": "代码"
           },
           {
             "name": "HPC 并行光谱检索",
@@ -565,10 +555,9 @@
             "image": "spectral-search.svg",
             "image_alt": "高性能与高通量计算流程：数据分片、集群批作业调度与全局结果归并",
             "image_caption": "流程示意",
-            "tags": [],
             "upstream": "https://github.com/danielye0010/CB58-Galaxy-Search",
-            "link_label": "Website",
-            "upstream_label": "Code"
+            "link_label": "项目主页",
+            "upstream_label": "代码"
           }
         ]
       },
@@ -579,7 +568,7 @@
             "name": "KANE × Kaggle S4E11",
             "kind": "表格数据学习",
             "text": [
-              "KANE 通过本地网页训练 AutoGluon 基线。在同一分类任务上，手工构建的集成模型获竞赛第 294 名。"
+              "KANE 是一个本地无代码网页工具，五分钟内用 AutoGluon 训练 Kaggle 表格数据模型。在同一任务上，我手工构建的集成模型获竞赛第 294 名。"
             ],
             "scores": [
               [
@@ -593,7 +582,7 @@
             ],
             "image_caption": "S4E11 · 分类准确率",
             "url": "https://github.com/danielye0010/KANE-Kaggle-Automated-No-Code-Engine",
-            "link_label": "KANE",
+            "link_label": "KANE 代码",
             "upstream": "https://github.com/danielye0010/Kaggle-s4e11-solution",
             "upstream_label": "竞赛方案"
           },
@@ -604,9 +593,9 @@
               "在点云补全网络中加入持续同调特征后，项目基准上缺损区域的倒角距离从 0.3699 降至 0.2962。"
             ],
             "url": "/projects/topology-completion/",
-            "link_label": "Website",
+            "link_label": "项目主页",
             "upstream": "https://github.com/danielye0010/Topology-3D-Completion",
-            "upstream_label": "Code",
+            "upstream_label": "代码",
             "image": "topology-completion.png",
             "image_alt": "原始项目点云图，标出飞机模型中的孔洞",
             "image_caption": "项目原始图"
@@ -618,9 +607,10 @@
               "用 30 个 HTCondor 作业处理点击流数据并比较分类模型。随机森林在此次评估中的召回率为 93.96%。"
             ],
             "url": "https://github.com/danielye0010/Ad-Fraud-Detection",
-            "image": "ad-fraud-labels.png",
-            "image_alt": "点击归因目标变量分布图",
-            "image_caption": "点击归因标签分布"
+            "image": "ad-fraud.svg",
+            "image_alt": "流程示意：点击流数据分发到 30 个 HTCondor 作业，再进行模型比较；随机森林召回率 93.96%",
+            "image_caption": "流程示意",
+            "link_label": "代码"
           }
         ]
       },
@@ -639,8 +629,8 @@
             "image_alt": "AutoReport 系统流程：采集实验室使用数据，经 AWS S3 与 Athena 分析，生成并交付报告",
             "image_caption": "系统流程示意",
             "upstream": "https://github.com/danielye0010/Auto-usage-report-system",
-            "link_label": "Website",
-            "upstream_label": "Code"
+            "link_label": "项目主页",
+            "upstream_label": "代码"
           },
           {
             "name": "TradeAgent",
@@ -652,9 +642,9 @@
             "image": "tradeagent-website.png",
             "image_alt": "TradeAgent 项目官网",
             "image_caption": "项目官网",
-            "link_label": "Website",
+            "link_label": "网站",
             "upstream": "https://github.com/danielye0010/TradeAgent",
-            "upstream_label": "Code"
+            "upstream_label": "代码"
           },
           {
             "name": "自适应气泡选择 VR",
@@ -667,9 +657,9 @@
             "image": "vr-selection.png",
             "image_alt": "自适应气泡选择 VR 中的彩色目标与选择反馈",
             "image_caption": "VR 原型实图",
-            "link_label": "Website",
+            "link_label": "项目主页",
             "upstream": "https://github.com/danielye0010/Adaptive-Bubble-Selection-VR",
-            "upstream_label": "Code"
+            "upstream_label": "代码"
           }
         ]
       }

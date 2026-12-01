@@ -74,3 +74,17 @@ canvas#solid.touch-rotate { touch-action: none; }
 @media (max-width: 760px) {
   nav { max-width: 100%; flex-wrap: wrap; gap: 10px 16px; }
 }
+/* review-2: prose blocks, design-intent note, performance section */
+.prose { max-width: 75ch; margin-top: 34px; }
+.prose h3 { margin: 30px 0 10px; }
+.prose p, .intent p { color: var(--muted); font-size: 15px; line-height: 1.75; margin: 0 0 12px; }
+.intent { margin-top: 26px; padding: 20px 24px; background: var(--tint); border-radius: 6px; max-width: 85ch; }
+.intent h3 { margin: 0 0 8px; }
+#gpu-computing figure img { border: 1px solid #eeeef2; }
+#gpu-computing .numbers { margin-top: 10px; }
+#results .benchmark-table td, #results .benchmark-table th { font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) { .intent { padding: 16px 18px; } .prose { margin-top: 24px; } }
+#gpu-computing figure { max-width: 860px; }
+#results .benchmark-table td { white-space: nowrap; }
+#gpu-computing .numbers p { max-width: 30ch; }
+@media (max-width: 760px) { #results .benchmark-table th, #results .benchmark-table td { font-size: 12px; } }
