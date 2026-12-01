@@ -77,12 +77,12 @@ const portfolioSchema = z.looseObject({
   upstream: str,
   themes: z.array(z.tuple([str, str])),
   processes: z.array(z.object({ id: str, name: str, title: str, text: str, image: str, alt: str, w: z.number(), h: z.number() })),
-  software: z.array(
+  computing_groups: z.array(z.object({ name: str, projects: z.array(
     z.object({
-      name: str, kind: str, text: strs, url: str, image: str, image_alt: str, image_caption: str,
+      name: str, kind: str, text: strs, url: str, image: str.optional(), image_alt: str.optional(), image_caption: str, scores: z.array(z.tuple([str,str])).optional(),
       link_label: str.optional(), tags: strs.optional(), upstream: str.optional(), upstream_label: str.optional(),
     }),
-  ),
+  )})),
   equipment: z.array(z.object({ name: str, type: str, text: str, image: str, alt: str, model: str, subtitle: str })),
   am_heading: str,
   more_projects: str,
@@ -127,7 +127,7 @@ export const pageMeta: Record<Kind, Record<Lang, { title: string; description?: 
   },
   research: { en: { title: 'Research | Daniel Ye' }, 'zh-Hans': { title: '研究 | Daniel Ye' } },
   engineering: { en: { title: 'Engineering | Daniel Ye' }, 'zh-Hans': { title: '工程 | Daniel Ye' } },
-  projects: { en: { title: 'Projects | Daniel Ye' }, 'zh-Hans': { title: '项目 | Daniel Ye' } },
+  projects: { en: { title: 'Computing | Daniel Ye' }, 'zh-Hans': { title: '计算 | Daniel Ye' } },
   creative: {
     en: {
       title: 'Creative | Daniel Ye',

@@ -12,7 +12,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="wordmark" href="/projects/">DeformSolid <span>/ Projects</span></a><nav aria-label="Project"><a href="#explore">Explore</a><a href="#sections">Sections</a><a href="#geometry">Geometry</a><a href="#accuracy">Accuracy</a><a href="#compute">Compute</a><a href="https://github.com/danielye0010/DeformSolid">Code ↗</a></nav></header>
+<header><a class="wordmark" href="/projects/">DeformSolid <span>/ Computing</span></a><nav aria-label="Project"><a href="#explore">Explore</a><a href="#sections">Sections</a><a href="#geometry">Geometry</a><a href="#accuracy">Accuracy</a><a href="#gpu-computing">GPU Computing</a><a href="https://github.com/danielye0010/DeformSolid">Code ↗</a></nav></header>
 <main id="main">
 <section class="hero">
   <p class="eyebrow">DeformSolid / Deformation-aware solid modeling</p>
@@ -66,6 +66,18 @@
   <p class="caption">Independent implicit-field checks covered twelve saved 3D Boolean meshes (49,636 point–mesh comparisons). All 4,214 definite label differences were within 1.892 × 10⁻⁴ of the mesh surface; 120 representative independent checks passed. <a href="data/exp09_validation_summary.json">Exp09 validation summary ↓</a></p>
   <figure><img src="figures/cut_order_metrics.png" width="2640" height="880" loading="lazy" alt="Measured surface distance, volume error, and section error at two mesh refinement levels"><figcaption>Two established refinement levels. Distances are sampled geometric comparisons; the raw measurements are available below.</figcaption></figure>
 
+</section>
+<section id="gpu-computing" class="section">
+  <div class="section-heading"><div><p class="eyebrow">07 / Performance engineering</p><h2>GPU Computing</h2></div><p>Given a point on the deformed part, where did it start? A CUDA thread inverts the trilinear element map with damped Newton steps, then evaluates the four-hole solid at the recovered coordinates. The field, status and guarded sign travel back in compact arrays.</p></div>
+  <h3>Dense geometric queries</h3>
+  <p>On an RTX 5070 Ti, 4.20 million dense queries took 12.49 ms in the kernel and 13.56 ms including transfers. The same batch took 88.32 ms on 12 CPU threads. These timings end when the field values are available. Across six validation grids, CPU and CUDA agreed on field values, inverse coordinates, residuals and classifications at all 11,024,390 points.</p>
+  <figure><a href="gpu/throughput.png"><img src="gpu/throughput.png" loading="lazy" alt="Measured query throughput versus batch size for CPU threads and CUDA, comparing dense grids and scattered points"></a><figcaption>Dense grids generate coordinates on the GPU. Scattered queries also upload 24 bytes of coordinates per point. Timings use seven runs after three warmups.</figcaption></figure>
+  <h3>What changed inside the kernel?</h3>
+  <p>Compact output uses 10 bytes per query. Specializing the strong-deformation solve reduced per-thread stack use from 128 bytes to zero. Spatial ordering improved Newton lane participation for scattered points from 50% to 79%, but CPU sorting cost more than the kernel saved. For full diagnostic output, four CUDA streams overlapped transfers and computation, reducing batch time from 21.13 to 14.07 ms.</p>
+  <h3>When does sampling fewer points help?</h3>
+  <p>Complete contour timings include scheduling, transfers, raster assembly and line tracing. On the strongly deformed standard part at 2048² cells, refinement used 25.4× fewer queries. Dense CUDA finished in 46.17 ms, host-scheduled adaptive CUDA in 62.04 ms, and adaptive CUDA with device-side enclosure tests in 45.21 ms. All three recovered the same four holes.</p>
+  <figure><a href="gpu/crossover.png"><img src="gpu/crossover.png" loading="lazy" alt="Complete contour timing crossover by resolution, deformation and refinement strategy"></a><figcaption>Median of seven runs after two warmups. At 4096² cells, download times varied across WSL2 runs and shifted the apparent crossover. Dense CUDA remains the default. The comparison covers sampled XY sections of the four tested deformation maps.</figcaption></figure>
+  <div class="hero-links"><a class="button" href="gpu/DeformSolid_GPU_Technical_Report.pdf">Technical report (PDF)</a><a href="https://github.com/danielye0010/DeformSolid/tree/main/gpu">GPU source and benchmarks ↗</a></div>
 </section>
 <section class="section release" id="code"><p class="eyebrow">Build / Explore / Extend</p><h2>Code and geometry downloads</h2><p>The current release brings together the modeling application, the native C++ numerical engine, inspectable meshes, and measured results.</p><div class="hero-links"><a class="button" href="https://github.com/danielye0010/DeformSolid">Code ↗</a><a href="downloads/cut-after.obj" download>Download a mesh ↓</a></div><div class="data-links"><a href="data/surface_comparison.csv">Surface comparison</a><a href="data/volume_comparison.csv">Volume comparison</a><a href="data/section_comparison.csv">Section comparison</a><a href="data/mesh_checks.csv">Mesh measurements</a></div></section>
 </main><footer><a href="/">Home</a><span>DeformSolid</span><a href="/projects/">More projects ↗</a></footer>

@@ -48,9 +48,11 @@ const paperUrl = '/papers/structure-aligned-compensation/';
 {kind === 'projects' && (
   <>
     <div class="pf-intro"><p class="pf-eyebrow" set:html={p.nav[3]} /><h2 set:html={p.projects} /><p class="pf-more-projects"><a href="https://github.com/danielye0010?tab=repositories"><Fragment set:html={p.more_projects} /> ↗</a></p><p class="pf-lead" set:html={p.projects_intro} /></div>
-    {p.software.map((project) => (
-      <article class="pf-project"><figure class="pf-project-image"><img src={`/assets/img/projects/${project.image}`} alt={project.image_alt} width="900" height="520" loading="lazy" decoding="async"><figcaption set:html={project.image_caption} /></figure><div><p class="pf-eyebrow" set:html={project.kind} /><h2 set:html={project.name} /><p class="pf-project-summary">{project.text.map((line) => <span set:html={line} />)}</p>{project.tags && <div class="pf-project-tags" role="list" aria-label={lang === 'en' ? 'Technologies' : '技术'}>{project.tags.map((tag) => <span role="listitem" set:html={tag} />)}</div>}<div class="pf-links"><a href={project.url}><Fragment set:html={project.link_label ?? p.repo} /> ↗</a>{project.upstream && <a href={project.upstream}><Fragment set:html={project.upstream_label ?? p.upstream} /> ↗</a>}</div></div></article>
-    ))}
+    {p.computing_groups.map((group) => <section class="pf-engineering-section">
+      <h2>{group.name}</h2>
+      {group.projects.map((project) => (
+      <article class="pf-project"><figure class="pf-project-image">{project.image ? <img src={`/assets/img/projects/${project.image}`} alt={project.image_alt} width="900" height="520" loading="lazy" decoding="async"> : <table class="pf-scores"><caption>{project.image_caption}</caption><tbody>{project.scores?.map(([method, score]) => <tr><th scope="row">{method}</th><td>{score}</td></tr>)}</tbody></table>}{project.image && <figcaption set:html={project.image_caption} />}</figure><div><p class="pf-eyebrow" set:html={project.kind} /><h3 set:html={project.name} /><p class="pf-project-summary">{project.text.map((line) => <span set:html={line} />)}</p>{project.tags?.length ? <div class="pf-project-tags" role="list" aria-label={lang === 'en' ? 'Technologies' : '技术'}>{project.tags.map((tag) => <span role="listitem" set:html={tag} />)}</div> : null}<div class="pf-links"><a href={project.url}><Fragment set:html={project.link_label ?? p.repo} /> ↗</a>{project.upstream && <a href={project.upstream}><Fragment set:html={project.upstream_label ?? p.upstream} /> ↗</a>}</div></div></article>
+    ))}</section>)}
   </>
 )}
 {kind === 'creative' && (
