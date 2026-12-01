@@ -211,10 +211,7 @@
         "tags": [
           "Python",
           "LLM agents",
-          "MCP",
-          "SQLite",
-          "pytest",
-          "GitHub Actions"
+          "MCP"
         ],
         "links": [
           [
@@ -244,10 +241,7 @@
         "tags": [
           "CUDA",
           "C++",
-          "Python",
-          "NumPy",
-          "CMake",
-          "Numerical methods"
+          "Python"
         ],
         "links": [
           [
@@ -257,10 +251,6 @@
           [
             "Code",
             "https://github.com/danielye0010/DeformSolid"
-          ],
-          [
-            "GPU report",
-            "/projects/deform-solid/gpu/DeformSolid_GPU_Technical_Report.pdf"
           ]
         ]
       },
@@ -281,9 +271,7 @@
         "tags": [
           "HTCondor",
           "Slurm",
-          "Linux",
-          "Bash",
-          "R"
+          "Linux"
         ],
         "links": [
           [
@@ -298,7 +286,7 @@
       },
       {
         "id": "ml",
-        "area": "Machine learning",
+        "area": "Deep learning",
         "name": "Topology-Aware Point Cloud Completion",
         "url": "/projects/topology-completion/",
         "text": "A point-cloud completion network that also sees shape: persistent-homology features tell it where the holes and loops are.",
@@ -312,7 +300,6 @@
         ],
         "tags": [
           "PyTorch",
-          "Deep learning",
           "3D point clouds",
           "GUDHI"
         ],
@@ -342,11 +329,9 @@
           "users served, running in production"
         ],
         "tags": [
-          "Python",
           "AWS S3",
           "Amazon Athena",
-          "SQL",
-          "R Markdown"
+          "SQL"
         ],
         "links": [
           [
@@ -377,9 +362,7 @@
         "tags": [
           "Unity",
           "C#",
-          "OpenXR",
-          "VR interaction",
-          "User study"
+          "OpenXR"
         ],
         "links": [
           [
@@ -606,10 +589,7 @@
         "tags": [
           "Python",
           "LLM 智能体",
-          "MCP",
-          "SQLite",
-          "pytest",
-          "GitHub Actions"
+          "MCP"
         ],
         "links": [
           [
@@ -639,10 +619,7 @@
         "tags": [
           "CUDA",
           "C++",
-          "Python",
-          "NumPy",
-          "CMake",
-          "数值方法"
+          "Python"
         ],
         "links": [
           [
@@ -652,10 +629,6 @@
           [
             "代码",
             "https://github.com/danielye0010/DeformSolid"
-          ],
-          [
-            "GPU 技术报告",
-            "/projects/deform-solid/gpu/DeformSolid_GPU_Technical_Report.pdf"
           ]
         ]
       },
@@ -676,9 +649,7 @@
         "tags": [
           "HTCondor",
           "Slurm",
-          "Linux",
-          "Bash",
-          "R"
+          "Linux"
         ],
         "links": [
           [
@@ -693,7 +664,7 @@
       },
       {
         "id": "ml",
-        "area": "机器学习",
+        "area": "深度学习",
         "name": "拓扑感知点云补全",
         "url": "/projects/topology-completion/",
         "text": "会“看形状”的点云补全网络：持续同调特征告诉它孔洞和环在哪里。",
@@ -707,7 +678,6 @@
         ],
         "tags": [
           "PyTorch",
-          "深度学习",
           "三维点云",
           "GUDHI"
         ],
@@ -737,11 +707,9 @@
           "名用户，生产环境运行中"
         ],
         "tags": [
-          "Python",
           "AWS S3",
           "Amazon Athena",
-          "SQL",
-          "R Markdown"
+          "SQL"
         ],
         "links": [
           [
@@ -772,9 +740,7 @@
         "tags": [
           "Unity",
           "C#",
-          "OpenXR",
-          "VR 交互",
-          "用户实验"
+          "OpenXR"
         ],
         "links": [
           [
