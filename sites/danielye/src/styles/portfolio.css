@@ -133,3 +133,17 @@ html[data-theme="dark"] .portfolio{--pf-ink:#eee7f4;--pf-muted:#c2b8cb;--pf-acce
 .portfolio .pf-scores th,.portfolio .pf-scores td{padding:.6em 0;border-top:1px solid var(--pf-line)}
 .portfolio .pf-scores th{text-align:left;font-weight:500}.portfolio .pf-scores td{text-align:right}
 @media(max-width:700px){.portfolio .pf-nav{gap:10px;justify-content:space-between}}
+/* Computing: capability index + one row per area */
+.portfolio .pf-areas{display:flex;flex-wrap:wrap;gap:10px;margin:-14px 0 34px}
+.portfolio .pf-areas a{display:inline-flex;align-items:baseline;gap:8px;padding:8px 14px;border:1px solid var(--pf-line);border-radius:999px;font:13px/1.4 Arial,sans-serif;color:var(--pf-ink);text-decoration:none;background:#fff}
+.portfolio .pf-areas a span{color:var(--pf-accent);font-size:11px}.portfolio .pf-areas a:hover{border-color:var(--pf-accent);color:var(--pf-accent)}
+.portfolio .pf-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px;align-items:start;padding:38px 0;border-top:1px solid var(--pf-line);scroll-margin-top:24px}
+.portfolio .pf-work:first-of-type{border-top:2px solid var(--pf-accent)}
+.portfolio .pf-main .pf-work-image img{height:auto;max-height:none;aspect-ratio:16/9;object-fit:cover;object-position:center;background:#f6f7f9;border:1px solid var(--pf-line);border-radius:6px}
+.portfolio .pf-work-area{display:flex;align-items:baseline;gap:10px;font:12px/1.5 Arial,sans-serif;text-transform:uppercase;letter-spacing:1.4px;color:var(--pf-accent);margin:0 0 10px}.portfolio .pf-work-area span{font-size:22px;letter-spacing:0;font-family:inherit}
+.portfolio .pf-work h3{font-size:29px;margin:0 0 12px}.portfolio .pf-work h3 a{color:var(--pf-ink);text-decoration:none}.portfolio .pf-work h3 a:hover{color:var(--pf-accent)}
+.portfolio .pf-work-text{font-size:17px;margin-bottom:16px}
+.portfolio .pf-card-metric{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;padding:11px 0;border-top:1px solid var(--pf-line);border-bottom:1px solid var(--pf-line)}.portfolio .pf-card-metric strong{font-size:32px;font-weight:400;line-height:1;color:var(--pf-accent);white-space:nowrap}.portfolio .pf-card-metric span{font:13px/1.5 Arial,sans-serif;color:var(--pf-muted)}
+.portfolio .pf-tech{font:13px/1.6 Arial,sans-serif;color:var(--pf-accent);margin:0 0 10px}
+@media(max-width:1000px){.portfolio .pf-work{grid-template-columns:1fr;gap:22px}}
+@media(max-width:700px){.portfolio .pf-areas{margin:-6px 0 26px;gap:8px}.portfolio .pf-areas a{padding:6px 11px;font-size:12px}.portfolio .pf-work{padding:30px 0}.portfolio .pf-work h3{font-size:25px}.portfolio .pf-work-text{font-size:16px}}

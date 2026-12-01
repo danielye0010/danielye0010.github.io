@@ -52,33 +52,19 @@ const paperUrl = '/papers/structure-aligned-compensation/';
       <h2 set:html={p.projects} />
       <p class="pf-lead" set:html={p.projects_intro} />
     </div>
-    {p.computing_groups.map((group) => (
-      <div class="pf-engineering-section">
-        <h2>{group.name}</h2>
-        {group.projects.map((project) => (
-          <article class="pf-project">
-            <figure class="pf-project-image">
-              {project.image ? <>
-                <img src={`/assets/img/projects/${project.image}`} alt={project.image_alt} width="900" height="520" loading="lazy" decoding="async">
-                <figcaption>{project.image_caption}</figcaption>
-              </> : <table class="pf-scores">
-                <caption>{project.image_caption}</caption>
-                <tbody>{project.scores?.map(([method, score]) => <tr><th scope="row">{method}</th><td>{score}</td></tr>)}</tbody>
-              </table>}
-            </figure>
-            <div>
-              <p class="pf-eyebrow" set:html={project.kind} />
-              <h3 set:html={project.name} />
-              <p class="pf-project-summary">{project.text.map((line) => <span set:html={line} />)}</p>
-              {!!project.tags?.length && <div class="pf-project-tags">{project.tags.map((tag) => <span>{tag}</span>)}</div>}
-              <div class="pf-links">
-                <a href={project.url}>{project.link_label ?? p.repo} ↗</a>
-                {project.upstream && <a href={project.upstream}>{project.upstream_label ?? p.upstream} ↗</a>}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+    <nav class="pf-areas" aria-label={lang === 'en' ? 'Areas' : '方向'}>{p.computing.map((c, i) => <a href={`#${c.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{c.area}</a>)}</nav>
+    {p.computing.map((c, i) => (
+      <article class="pf-work" id={c.id}>
+        <figure class="pf-work-image"><a href={c.url}><img src={`/assets/img/projects/${c.image}`} alt={c.image_alt} width={c.image_w} height={c.image_h} style={c.image_pos ? `object-position:${c.image_pos}` : undefined} loading={i < 2 ? 'eager' : 'lazy'} decoding="async"></a></figure>
+        <div class="pf-work-body">
+          <p class="pf-work-area"><span>{String(i + 1).padStart(2, '0')}</span>{c.area}</p>
+          <h3><a href={c.url} set:html={c.name} /></h3>
+          <p class="pf-work-text" set:html={c.text} />
+          <p class="pf-card-metric"><strong set:html={c.metric[0]} /> <span set:html={c.metric[1]} /></p>
+          <p class="pf-tech">{c.tags.join(' · ')}</p>
+          <div class="pf-links">{c.links.map(([label, href]) => <a href={href}>{label} ↗</a>)}</div>
+        </div>
+      </article>
     ))}
     <p class="pf-more-projects"><a href="https://github.com/danielye0010?tab=repositories">{p.more_projects} ↗</a></p>
   </>

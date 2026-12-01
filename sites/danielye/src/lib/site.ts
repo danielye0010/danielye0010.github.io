@@ -77,12 +77,11 @@ const portfolioSchema = z.looseObject({
   upstream: str,
   themes: z.array(z.tuple([str, str])),
   processes: z.array(z.object({ id: str, name: str, title: str, text: str, image: str, alt: str, w: z.number(), h: z.number() })),
-  computing_groups: z.array(z.object({ name: str, projects: z.array(
-    z.object({
-      name: str, kind: str, text: strs, url: str, image: str.optional(), image_alt: str.optional(), image_caption: str, scores: z.array(z.tuple([str,str])).optional(),
-      link_label: str.optional(), tags: strs.optional(), upstream: str.optional(), upstream_label: str.optional(),
-    }),
-  )})),
+  computing: z.array(z.object({
+    id: str, area: str, name: str, url: str, text: str,
+    image: str, image_alt: str, image_w: z.number(), image_h: z.number(), image_pos: str.optional(),
+    metric: z.tuple([str, str]), tags: strs, links: z.array(z.tuple([str, str])),
+  })),
   equipment: z.array(z.object({ name: str, type: str, text: str, image: str, alt: str, model: str, subtitle: str })),
   am_heading: str,
   more_projects: str,

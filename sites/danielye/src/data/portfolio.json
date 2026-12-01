@@ -20,8 +20,8 @@
     "code": "Public code",
     "explore": "Explore research",
     "metrology": "Machining & 3D Metrology",
-    "projects": "Learn from data. Compute at scale.",
-    "projects_intro": "Statistical learning, machine intelligence, and high-performance computing.",
+    "projects": "From GPU kernels to VR headsets.",
+    "projects_intro": "I like building across the whole stack. Six things I have made: an AI agent, GPU and cluster computing, deep learning, a production data pipeline, and a VR interface.",
     "all_projects": "View projects",
     "repo": "Repository",
     "upstream": "Fork of idealab-isu/NURBSDiff",
@@ -100,7 +100,7 @@
       }
     ],
     "am_heading": "Additive manufacturing",
-    "more_projects": "More on GitHub",
+    "more_projects": "Course and side projects on GitHub",
     "engineering": "Model it. Make it. Measure it.",
     "engineering_intro": "Computational analysis, mechanical design, and hands-on manufacturing—from physics-based simulation to fabrication and 3D inspection.",
     "simulation_heading": "Simulation & Design",
@@ -193,141 +193,197 @@
         "image_alt": "Official cover of No Sea in the Elevator (電梯裡沒有海) by Daniel Ye, showing closed elevator doors and a narrow line of light"
       }
     ],
-    "computing_groups": [
+    "computing": [
       {
-        "name": "GPU & HPC",
-        "projects": [
-          {
-            "name": "DeformSolid",
-            "kind": "Computational geometry",
-            "text": [
-              "Cuts and inspects solids after nonlinear deformation. An FP64 CUDA backend answers 4.20 million geometric queries in 13.56 ms including transfers, 6.51× faster than 12‑thread C++.",
-              "CPU and GPU agree at all 11,024,390 validation points."
-            ],
-            "url": "/projects/deform-solid/",
-            "image": "deformsolid-card.webp",
-            "image_alt": "Strongly deformed four-hole solid beside a close-up of the spherical clearance pocket",
-            "image_caption": "Deformed part and clearance pocket",
-            "link_label": "Project page",
-            "upstream": "https://github.com/danielye0010/DeformSolid",
-            "upstream_label": "Code"
-          },
-          {
-            "name": "HPC Spectral Search",
-            "kind": "Scientific computing",
-            "text": [
-              "Distributed a sliding-window search over roughly 2.5 million spectra and reduced the matches to 100 candidates for the cB58 galaxy."
-            ],
-            "url": "/projects/parallel-spectral-search/",
-            "image": "spectral-search.svg",
-            "image_alt": "HPC and high-throughput computing workflow: data partitions, scheduled cluster jobs, and global result reduction",
-            "image_caption": "Workflow illustration",
-            "upstream": "https://github.com/danielye0010/CB58-Galaxy-Search",
-            "link_label": "Project page",
-            "upstream_label": "Code"
-          }
+        "id": "ai",
+        "area": "AI agents",
+        "name": "TradeAgent",
+        "url": "https://danielye0010.github.io/TradeAgent/",
+        "text": "I built an open-source trading agent and put GPT and Claude in a live race. Each reads the news and runs its own $10,000 simulated portfolio against a momentum model, a random picker and the S&amp;P 500, and every decision is locked before its first trade, so the public scoreboard has no hindsight.",
+        "image": "tradeagent-portfolio.webp",
+        "image_alt": "TradeAgent public paper-trading chart: GPT, Claude, momentum, random and S&P 500 portfolio values, Nov 2–30, 2026",
+        "image_w": 1208,
+        "image_h": 680,
+        "metric": [
+          "715",
+          "tests across 31k lines of Python, shipped on PyPI"
+        ],
+        "tags": [
+          "Python",
+          "LLM agents",
+          "MCP",
+          "SQLite",
+          "Evaluation design"
+        ],
+        "links": [
+          [
+            "Live leaderboard",
+            "https://danielye0010.github.io/TradeAgent/"
+          ],
+          [
+            "Code",
+            "https://github.com/danielye0010/TradeAgent"
+          ]
         ]
       },
       {
-        "name": "Machine Learning",
-        "projects": [
-          {
-            "name": "KANE × Kaggle S4E11",
-            "kind": "Tabular learning",
-            "text": [
-              "KANE is a local no-code web app that trains an AutoGluon model on a Kaggle table in five minutes. On the same task, my hand-built ensemble placed 294th in the competition."
-            ],
-            "scores": [
-              [
-                "KANE · five minutes",
-                "0.93847"
-              ],
-              [
-                "Competition ensemble",
-                "0.94360"
-              ]
-            ],
-            "image_caption": "S4E11 · recorded accuracy",
-            "url": "https://github.com/danielye0010/KANE-Kaggle-Automated-No-Code-Engine",
-            "link_label": "KANE code",
-            "upstream": "https://github.com/danielye0010/Kaggle-s4e11-solution",
-            "upstream_label": "Competition solution"
-          },
-          {
-            "name": "Topology-Aware Point Cloud Completion",
-            "kind": "3D deep learning · Reconstruction",
-            "text": [
-              "Adding persistent-homology features to a point-cloud network reduced Chamfer distance around missing regions from 0.3699 to 0.2962 on the project benchmark."
-            ],
-            "url": "/projects/topology-completion/",
-            "link_label": "Project page",
-            "upstream": "https://github.com/danielye0010/Topology-3D-Completion",
-            "upstream_label": "Code",
-            "image": "topology-completion.png",
-            "image_alt": "Original project airplane point cloud with a marked hole",
-            "image_caption": "Original project figure"
-          },
-          {
-            "name": "Distributed Ad-Fraud Detection",
-            "kind": "High-throughput classification",
-            "text": [
-              "Thirty HTCondor jobs prepared the clickstream data for model comparison. Random forest achieved 93.96% recall in the recorded evaluation."
-            ],
-            "url": "https://github.com/danielye0010/Ad-Fraud-Detection",
-            "image": "ad-fraud.svg",
-            "image_alt": "Workflow: clickstream data split across 30 HTCondor jobs, then model comparison; random forest reached 93.96% recall",
-            "image_caption": "Workflow illustration",
-            "link_label": "Code"
-          }
+        "id": "gpu",
+        "area": "GPU computing",
+        "name": "DeformSolid",
+        "url": "/projects/deform-solid/",
+        "text": "Ask a warped part “is this point inside you?” four million times in 13 milliseconds. I wrote the double-precision Newton inversion in CUDA C++ and native C++, and the two agree on every one of 11 million validation points.",
+        "image": "deformsolid-feature.webp",
+        "image_alt": "Strongly deformed four-hole part, and a close-up of its pocket where the fixed-tool cut departs from the material cut",
+        "image_w": 1600,
+        "image_h": 900,
+        "metric": [
+          "6.51×",
+          "faster than 12-thread C++ on an RTX 5070 Ti"
+        ],
+        "tags": [
+          "CUDA C++",
+          "FP64 numerics",
+          "Newton inversion",
+          "Constructive solid geometry"
+        ],
+        "links": [
+          [
+            "Interactive demo",
+            "/projects/deform-solid/"
+          ],
+          [
+            "Code",
+            "https://github.com/danielye0010/DeformSolid"
+          ],
+          [
+            "GPU report",
+            "/projects/deform-solid/gpu/DeformSolid_GPU_Technical_Report.pdf"
+          ]
         ]
       },
       {
-        "name": "Software & Data Systems",
-        "projects": [
-          {
-            "name": "AutoReport System",
-            "kind": "Production reporting · 10,000+ users",
-            "text": [
-              "Automated reporting for 10,000+ ELN users.",
-              "From API collection to recurring report delivery."
-            ],
-            "url": "/projects/autoreport/",
-            "image": "autoreport.svg",
-            "image_alt": "AutoReport workflow: collect laboratory usage data, analyze it with AWS S3 and Athena, and generate reports for delivery",
-            "image_caption": "System workflow illustration",
-            "upstream": "https://github.com/danielye0010/Auto-usage-report-system",
-            "link_label": "Project page",
-            "upstream_label": "Code"
-          },
-          {
-            "name": "TradeAgent",
-            "kind": "AI agents · Automation",
-            "text": [
-              "A local agent records a stock pick before the market opens. Its public track record compares each pick with SPY and a random pick from the same shortlist."
-            ],
-            "url": "https://danielye0010.github.io/TradeAgent/",
-            "image": "tradeagent-website.png",
-            "image_alt": "TradeAgent public website",
-            "image_caption": "Project website",
-            "link_label": "Website",
-            "upstream": "https://github.com/danielye0010/TradeAgent",
-            "upstream_label": "Code"
-          },
-          {
-            "name": "Adaptive Bubble Selection VR",
-            "kind": "Spatial interaction · HCI",
-            "text": [
-              "Adaptive target selection in crowded VR scenes.",
-              "Density-aware scoring adapts to hand motion."
-            ],
-            "url": "/projects/adaptive-bubble-vr/",
-            "image": "vr-selection.png",
-            "image_alt": "Adaptive Bubble Selection VR showing colored targets and selection feedback",
-            "image_caption": "VR prototype",
-            "link_label": "Project page",
-            "upstream": "https://github.com/danielye0010/Adaptive-Bubble-Selection-VR",
-            "upstream_label": "Code"
-          }
+        "id": "hpc",
+        "area": "HPC",
+        "name": "cB58 Spectral Search",
+        "url": "/projects/parallel-spectral-search/",
+        "text": "Hunting for twins of MS 1512-cB58, a gravitationally lensed galaxy, in 2.5 million spectra. I split the brute-force sliding-window match into independent cluster jobs on HTCondor and Slurm, then reduced every partial result into one global top-100 ranking.",
+        "image": "cb58-search.svg",
+        "image_alt": "2.5 million spectra split into independent cluster jobs and reduced to a global top-100 list of matches to MS 1512-cB58",
+        "image_w": 1600,
+        "image_h": 900,
+        "metric": [
+          "2.5M",
+          "spectra searched; 100 candidates kept"
+        ],
+        "tags": [
+          "HTCondor",
+          "Slurm",
+          "R / FITSio",
+          "Bash"
+        ],
+        "links": [
+          [
+            "Project page",
+            "/projects/parallel-spectral-search/"
+          ],
+          [
+            "Code",
+            "https://github.com/danielye0010/CB58-Galaxy-Search"
+          ]
+        ]
+      },
+      {
+        "id": "ml",
+        "area": "Machine learning",
+        "name": "Topology-Aware Point Cloud Completion",
+        "url": "/projects/topology-completion/",
+        "text": "Completion networks fill holes in 3D scans by looking at points. Mine also looks at shape: I fused persistent-homology features from GUDHI into a PCN encoder–decoder, so the network knows where the loops and holes are.",
+        "image": "topology-card.webp",
+        "image_alt": "Airplane point cloud with a marked missing region, beside its persistence diagram",
+        "image_w": 1600,
+        "image_h": 900,
+        "metric": [
+          "19.9%",
+          "lower error inside the missing region than the PCN baseline"
+        ],
+        "tags": [
+          "PyTorch",
+          "Point clouds",
+          "Persistent homology",
+          "GUDHI"
+        ],
+        "links": [
+          [
+            "Project page",
+            "/projects/topology-completion/"
+          ],
+          [
+            "Code",
+            "https://github.com/danielye0010/Topology-3D-Completion"
+          ]
+        ]
+      },
+      {
+        "id": "data",
+        "area": "Data engineering",
+        "name": "AutoReport",
+        "url": "/projects/autoreport/",
+        "text": "Usage reports for a 10,000-user lab-notebook service now write themselves. My pipeline pulls data from the vendor API into AWS S3, queries it with Athena SQL, and renders R Markdown reports for every lab, department and the university.",
+        "image": "autoreport.svg",
+        "image_alt": "AutoReport workflow: collect usage data, analyze it with AWS S3 and Athena, and generate reports",
+        "image_w": 900,
+        "image_h": 520,
+        "metric": [
+          "10,000+",
+          "users served, running in production"
+        ],
+        "tags": [
+          "Python",
+          "AWS S3",
+          "Athena SQL",
+          "R Markdown"
+        ],
+        "links": [
+          [
+            "Project page",
+            "/projects/autoreport/"
+          ],
+          [
+            "Code",
+            "https://github.com/danielye0010/Auto-usage-report-system"
+          ]
+        ]
+      },
+      {
+        "id": "vr",
+        "area": "VR",
+        "name": "Adaptive Bubble Selection",
+        "url": "/projects/adaptive-bubble-vr/",
+        "text": "Picking one target out of 300 in VR is hard. I designed an intent bubble in Unity and OpenXR that reads hand motion and local crowding to predict what you are reaching for, and tested it against two standard techniques in a user study.",
+        "image": "vr-selection.png",
+        "image_alt": "Unity VR prototype: the recommended target is highlighted green among yellow distractors",
+        "image_w": 872,
+        "image_h": 875,
+        "image_pos": "center 55%",
+        "metric": [
+          "3.5×",
+          "fewer attempts per target than selecting by hand; 4 of 5 participants preferred it"
+        ],
+        "tags": [
+          "Unity",
+          "C#",
+          "OpenXR",
+          "User study"
+        ],
+        "links": [
+          [
+            "Project page",
+            "/projects/adaptive-bubble-vr/"
+          ],
+          [
+            "Code",
+            "https://github.com/danielye0010/Adaptive-Bubble-Selection-VR"
+          ]
         ]
       }
     ]
@@ -353,8 +409,8 @@
     "code": "公开代码",
     "explore": "了解研究方向",
     "metrology": "加工与三维测量",
-    "projects": "从数据中学习，让计算扩展到更大规模。",
-    "projects_intro": "统计学习、机器智能与高性能计算。",
+    "projects": "从 GPU 内核到 VR 头显。",
+    "projects_intro": "我喜欢在整个技术栈上动手。六个项目，覆盖 AI 智能体、GPU 与集群计算、深度学习、生产数据管线和 VR 交互。",
     "all_projects": "查看项目",
     "repo": "代码仓库",
     "upstream": "派生自 idealab-isu/NURBSDiff",
@@ -433,7 +489,7 @@
       }
     ],
     "am_heading": "增材制造",
-    "more_projects": "更多项目 · GitHub",
+    "more_projects": "更多课程与个人项目（GitHub）",
     "engineering": "建模、制造、测量。",
     "engineering_intro": "计算分析、机械设计与制造实操，从物理仿真到实物制造与三维检测。",
     "simulation_heading": "仿真与设计",
@@ -526,141 +582,197 @@
         "image_alt": "Daniel Ye 短篇小说集《電梯裡沒有海》的正式封面，电梯门缝透出一线光"
       }
     ],
-    "computing_groups": [
+    "computing": [
       {
-        "name": "GPU 与高性能计算",
-        "projects": [
-          {
-            "name": "DeformSolid",
-            "kind": "计算几何",
-            "text": [
-              "在非线性变形后的实体上做布尔切削和截面检查。FP64 CUDA 后端 13.56 ms（含传输）完成 420 万次几何查询，速度为 12 线程 C++ 的 6.51 倍。",
-              "CPU 与 GPU 在全部 11,024,390 个验证点上结果一致。"
-            ],
-            "url": "/projects/deform-solid/",
-            "image": "deformsolid-card.webp",
-            "image_alt": "强变形四孔实体与球形避让槽局部放大",
-            "image_caption": "变形零件与避让槽",
-            "link_label": "项目主页",
-            "upstream": "https://github.com/danielye0010/DeformSolid",
-            "upstream_label": "代码"
-          },
-          {
-            "name": "HPC 并行光谱检索",
-            "kind": "科学计算",
-            "text": [
-              "并行扫描约 250 万条光谱，通过滑动窗口匹配筛出最接近 cB58 星系的 100 个候选。"
-            ],
-            "url": "/projects/parallel-spectral-search/",
-            "image": "spectral-search.svg",
-            "image_alt": "高性能与高通量计算流程：数据分片、集群批作业调度与全局结果归并",
-            "image_caption": "流程示意",
-            "upstream": "https://github.com/danielye0010/CB58-Galaxy-Search",
-            "link_label": "项目主页",
-            "upstream_label": "代码"
-          }
+        "id": "ai",
+        "area": "AI 智能体",
+        "name": "TradeAgent",
+        "url": "https://danielye0010.github.io/TradeAgent/",
+        "text": "我做了一个开源交易智能体，让 GPT 和 Claude 公开比赛：各自读新闻、各管一个 1 万美元的模拟组合，同场还有动量模型、随机选股和标普 500。每个决策在首笔交易前锁定，公开排行榜没有事后诸葛亮。",
+        "image": "tradeagent-portfolio.webp",
+        "image_alt": "TradeAgent 公开模拟交易曲线：GPT、Claude、动量、随机与标普 500 组合价值，2026 年 11 月 2–30 日",
+        "image_w": 1208,
+        "image_h": 680,
+        "metric": [
+          "715",
+          "个测试，3.1 万行 Python，已发布到 PyPI"
+        ],
+        "tags": [
+          "Python",
+          "LLM 智能体",
+          "MCP",
+          "SQLite",
+          "评估设计"
+        ],
+        "links": [
+          [
+            "实时排行榜",
+            "https://danielye0010.github.io/TradeAgent/"
+          ],
+          [
+            "代码",
+            "https://github.com/danielye0010/TradeAgent"
+          ]
         ]
       },
       {
-        "name": "机器学习",
-        "projects": [
-          {
-            "name": "KANE × Kaggle S4E11",
-            "kind": "表格数据学习",
-            "text": [
-              "KANE 是一个本地无代码网页工具，五分钟内用 AutoGluon 训练 Kaggle 表格数据模型。在同一任务上，我手工构建的集成模型获竞赛第 294 名。"
-            ],
-            "scores": [
-              [
-                "KANE · 五分钟",
-                "0.93847"
-              ],
-              [
-                "竞赛集成模型",
-                "0.94360"
-              ]
-            ],
-            "image_caption": "S4E11 · 分类准确率",
-            "url": "https://github.com/danielye0010/KANE-Kaggle-Automated-No-Code-Engine",
-            "link_label": "KANE 代码",
-            "upstream": "https://github.com/danielye0010/Kaggle-s4e11-solution",
-            "upstream_label": "竞赛方案"
-          },
-          {
-            "name": "拓扑感知点云补全",
-            "kind": "三维深度学习 · 几何重建",
-            "text": [
-              "在点云补全网络中加入持续同调特征后，项目基准上缺损区域的倒角距离从 0.3699 降至 0.2962。"
-            ],
-            "url": "/projects/topology-completion/",
-            "link_label": "项目主页",
-            "upstream": "https://github.com/danielye0010/Topology-3D-Completion",
-            "upstream_label": "代码",
-            "image": "topology-completion.png",
-            "image_alt": "原始项目点云图，标出飞机模型中的孔洞",
-            "image_caption": "项目原始图"
-          },
-          {
-            "name": "分布式广告欺诈识别",
-            "kind": "高吞吐分类",
-            "text": [
-              "用 30 个 HTCondor 作业处理点击流数据并比较分类模型。随机森林在此次评估中的召回率为 93.96%。"
-            ],
-            "url": "https://github.com/danielye0010/Ad-Fraud-Detection",
-            "image": "ad-fraud.svg",
-            "image_alt": "流程示意：点击流数据分发到 30 个 HTCondor 作业，再进行模型比较；随机森林召回率 93.96%",
-            "image_caption": "流程示意",
-            "link_label": "代码"
-          }
+        "id": "gpu",
+        "area": "GPU 计算",
+        "name": "DeformSolid",
+        "url": "/projects/deform-solid/",
+        "text": "问一个变形零件“这个点在你里面吗？”，13 毫秒问四百万次。我用 CUDA C++ 和原生 C++ 实现了双精度牛顿反演，两者在 1100 万个验证点上逐一吻合。",
+        "image": "deformsolid-feature.webp",
+        "image_alt": "强变形四孔零件，以及刀槽局部：固定刀具结果偏离材料切削结果",
+        "image_w": 1600,
+        "image_h": 900,
+        "metric": [
+          "6.51×",
+          "快于 12 线程 C++（RTX 5070 Ti）"
+        ],
+        "tags": [
+          "CUDA C++",
+          "FP64 数值计算",
+          "牛顿反演",
+          "构造实体几何"
+        ],
+        "links": [
+          [
+            "交互演示",
+            "/projects/deform-solid/"
+          ],
+          [
+            "代码",
+            "https://github.com/danielye0010/DeformSolid"
+          ],
+          [
+            "GPU 技术报告",
+            "/projects/deform-solid/gpu/DeformSolid_GPU_Technical_Report.pdf"
+          ]
         ]
       },
       {
-        "name": "软件与数据系统",
-        "projects": [
-          {
-            "name": "AutoReport 自动报告系统",
-            "kind": "真实应用 · 10,000+ 用户",
-            "text": [
-              "面向 10,000+ ELN 用户的自动报告系统。",
-              "贯通 API 数据采集与定期报告交付。"
-            ],
-            "url": "/projects/autoreport/",
-            "image": "autoreport.svg",
-            "image_alt": "AutoReport 系统流程：采集实验室使用数据，经 AWS S3 与 Athena 分析，生成并交付报告",
-            "image_caption": "系统流程示意",
-            "upstream": "https://github.com/danielye0010/Auto-usage-report-system",
-            "link_label": "项目主页",
-            "upstream_label": "代码"
-          },
-          {
-            "name": "TradeAgent",
-            "kind": "AI 智能体 · 自动化",
-            "text": [
-              "本地智能体在开盘前记录选股结果，公开对照 SPY 和同一候选名单中的随机选择。"
-            ],
-            "url": "https://danielye0010.github.io/TradeAgent/",
-            "image": "tradeagent-website.png",
-            "image_alt": "TradeAgent 项目官网",
-            "image_caption": "项目官网",
-            "link_label": "网站",
-            "upstream": "https://github.com/danielye0010/TradeAgent",
-            "upstream_label": "代码"
-          },
-          {
-            "name": "自适应气泡选择 VR",
-            "kind": "空间交互 · 人机交互",
-            "text": [
-              "面向密集 VR 场景的自适应目标选择。",
-              "结合局部密度与手部运动，动态评估选择意图。"
-            ],
-            "url": "/projects/adaptive-bubble-vr/",
-            "image": "vr-selection.png",
-            "image_alt": "自适应气泡选择 VR 中的彩色目标与选择反馈",
-            "image_caption": "VR 原型实图",
-            "link_label": "项目主页",
-            "upstream": "https://github.com/danielye0010/Adaptive-Bubble-Selection-VR",
-            "upstream_label": "代码"
-          }
+        "id": "hpc",
+        "area": "HPC",
+        "name": "cB58 光谱检索",
+        "url": "/projects/parallel-spectral-search/",
+        "text": "在 250 万条光谱里寻找引力透镜星系 MS 1512-cB58 的“双胞胎”。我把暴力滑动窗口匹配拆成相互独立的集群作业，在 HTCondor 和 Slurm 上并行运行，再把所有中间结果归并成全局前 100 名。",
+        "image": "cb58-search.svg",
+        "image_alt": "250 万条光谱拆成独立集群作业，归并为与 MS 1512-cB58 最接近的全局前 100 名",
+        "image_w": 1600,
+        "image_h": 900,
+        "metric": [
+          "250 万",
+          "条光谱，保留 100 个候选"
+        ],
+        "tags": [
+          "HTCondor",
+          "Slurm",
+          "R / FITSio",
+          "Bash"
+        ],
+        "links": [
+          [
+            "项目主页",
+            "/projects/parallel-spectral-search/"
+          ],
+          [
+            "代码",
+            "https://github.com/danielye0010/CB58-Galaxy-Search"
+          ]
+        ]
+      },
+      {
+        "id": "ml",
+        "area": "机器学习",
+        "name": "拓扑感知点云补全",
+        "url": "/projects/topology-completion/",
+        "text": "补全网络修补三维扫描的缺口时只看点；我的网络还看形状：把 GUDHI 计算的持续同调特征融进 PCN 编码器–解码器，让它知道孔洞和环在哪里。",
+        "image": "topology-card.webp",
+        "image_alt": "标出缺损区域的飞机点云及其持续图",
+        "image_w": 1600,
+        "image_h": 900,
+        "metric": [
+          "19.9%",
+          "缺损区域误差低于 PCN 基线"
+        ],
+        "tags": [
+          "PyTorch",
+          "点云",
+          "持续同调",
+          "GUDHI"
+        ],
+        "links": [
+          [
+            "项目主页",
+            "/projects/topology-completion/"
+          ],
+          [
+            "代码",
+            "https://github.com/danielye0010/Topology-3D-Completion"
+          ]
+        ]
+      },
+      {
+        "id": "data",
+        "area": "数据工程",
+        "name": "AutoReport",
+        "url": "/projects/autoreport/",
+        "text": "一个上万用户的电子实验记录本服务，使用报告现在自己写自己。我的管线从供应商 API 拉取数据存进 AWS S3，用 Athena SQL 查询，再用 R Markdown 为每个实验室、院系和全校生成报告。",
+        "image": "autoreport.svg",
+        "image_alt": "AutoReport 流程：采集使用数据，经 AWS S3 与 Athena 分析，生成报告",
+        "image_w": 900,
+        "image_h": 520,
+        "metric": [
+          "10,000+",
+          "名用户，生产环境运行中"
+        ],
+        "tags": [
+          "Python",
+          "AWS S3",
+          "Athena SQL",
+          "R Markdown"
+        ],
+        "links": [
+          [
+            "项目主页",
+            "/projects/autoreport/"
+          ],
+          [
+            "代码",
+            "https://github.com/danielye0010/Auto-usage-report-system"
+          ]
+        ]
+      },
+      {
+        "id": "vr",
+        "area": "VR",
+        "name": "自适应气泡选择",
+        "url": "/projects/adaptive-bubble-vr/",
+        "text": "在 VR 里从 300 个物体中准确选中一个并不容易。我在 Unity 与 OpenXR 中设计了一个意图气泡，根据手部运动和局部拥挤程度预测你想抓什么，并在用户实验中与两种常用方法对比。",
+        "image": "vr-selection.png",
+        "image_alt": "Unity VR 原型：推荐目标在黄色干扰物中以绿色高亮",
+        "image_w": 872,
+        "image_h": 875,
+        "image_pos": "center 55%",
+        "metric": [
+          "3.5×",
+          "每个目标所需尝试次数比直接用手选少；5 人中 4 人更喜欢它"
+        ],
+        "tags": [
+          "Unity",
+          "C#",
+          "OpenXR",
+          "用户实验"
+        ],
+        "links": [
+          [
+            "项目主页",
+            "/projects/adaptive-bubble-vr/"
+          ],
+          [
+            "代码",
+            "https://github.com/danielye0010/Adaptive-Bubble-Selection-VR"
+          ]
         ]
       }
     ]
